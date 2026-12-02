@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
-# The one command: from the committed inputs in data/raw/ to figures/compare.png and results/compare_table.csv. Offline.
-# Fetching is separate and optional for a reader: python src/fetch_data.py
-set -euo pipefail
+set -e
+
 cd "$(dirname "$0")"
-python src/analysis.py
+
+PYTHON=python
+
+if [ -x ".venv/bin/python" ]; then
+    PYTHON=".venv/bin/python"
+fi
+
+echo "Verifying raw data..."
+"$PYTHON" -X utf8 src/verify_checksums.py
+
+echo "Running Tmax analysis..."
+"$PYTHON" -X utf8 src/analysis_tmax.py
+
+echo "Reproduction completed successfully."
