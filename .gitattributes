@@ -1,0 +1,5 @@
+data/raw/daymet_algonquin* -text
+data/raw/eccc_algonquin* -text
+data/raw/REQUESTS.jsonl -text
+*.sh text eol=lf
+*.bat text eol=crlf

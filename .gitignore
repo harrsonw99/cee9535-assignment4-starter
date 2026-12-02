@@ -9,3 +9,9 @@ __pycache__/
 renv/library/
 .env
 .cdsapirc
+
+.venv/
+
+figures/compare.png
+results/compare_table.csv
+Algonquin_Tmax_Analysis.ipynb.ipynb
