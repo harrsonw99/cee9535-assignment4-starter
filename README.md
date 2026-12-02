@@ -1,29 +1,178 @@
-# CEE 9535 Assignment 4: starter repository (worked example included)
+# CEE 9535 Assignment 4
 
-Start your Assignment 4 from a copy of this repository: replace the inputs, the site and the interpretation, keep the structure. As delivered it is the instructor's worked example and runs as it is. It compares Daymet V4 R1 basin-average daily precipitation over the Nith River near Canning (the gridded product) with the ECCC London CS station's annual maximum 24-hour rainfall (the observations), 1980 to 2017, and produces one figure and one table. It is also the fallback repository for Task 4 if your partner's is not available.
+## Daily Maximum Temperature Comparison in Algonquin Park
 
-To make it yours: (1) edit SITE and the __main__ block of src/fetch_data.py and run it once; (2) commit the files it writes to data/raw/ (the licences of the listed products allow this with attribution); (3) point src/analysis.py at your files and your statistic; (4) fill DATA_CARD.md from data/raw/REQUESTS.jsonl; (5) rewrite this README.
+This study evaluates Daymet V4 R1 daily maximum
+temperature against ECCC station observations at
+Algonquin Park East Gate, Ontario, Canada.
 
-## 0. Put it on GitHub (once)
-    git init && git add . && git commit -m "start from the A4 starter"
-    git branch -M main && git remote add origin <your repository URL> && git push -u origin main
-    # when the clean-clone test passes:
-    git tag v1.0 && git push origin v1.0
+The purpose is to assess the suitability of Daymet
+temperature data for the Algonquin Park fall-colour
+prediction project.
 
-## 1. Install (once)
-    conda env create -f environment.yml && conda activate a4      # or: pip install -r requirements.txt
+## 1. Study Information
 
-## 2. Run
-    bash run.sh          # Windows: run.bat, or: python src/analysis.py
-This reads only data/raw/ and needs no network or account. Retrieval is separate: python src/fetch_data.py
+- Station: Algonquin Park East Gate
+- Climate ID: 6080192
+- Study period: 2005-2025
+- Variable: Daily maximum temperature (Tmax)
+- Unit: Degrees Celsius
+- Eligible years: 21
+- Paired daily observations: 7541
 
-## 3. What comes out, and how long it takes
-- figures/compare.png: the two annual-maximum series (station 24-hour maxima; gridded annual maxima of daily totals) and their scatter
-- results/compare_table.csv: common years, means, bias with its 95 % bootstrap interval, ratio, Pearson, RMSE, Gumbel 10-year values, Sen's slopes and Mann-Kendall p-values
-About five seconds on a laptop. No download: the two input files are in data/raw/ (see DATA_CARD.md for where they came from).
+## 2. Environment Setup
 
-## 4. Data and licences
-data/raw/L8_nith_daymet_daily.csv: Daymet V4 R1 (Thornton et al. 2022, https://doi.org/10.3334/ORNLDAAC/2129), basin average over the WSC 02GA010 polygon, 1980 to 2025; Daymet data are freely available with citation. data/raw/london_cs_6144478_annual_max_24h_mm.csv: ECCC Engineering Climate Datasets, IDF v3.20, station 6144478, Table 1; Open Government Licence – Canada.
+Python 3.12 is recommended.
 
-## 5. Cite
-See CITATION.cff. Code licence: MIT.
+Clone the repository and open a terminal in its
+root directory.
+
+### Windows PowerShell
+
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+### macOS / Linux
+
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+
+Jupyter Notebook is not required to reproduce
+the analysis.
+
+## 3. Reproduce the Analysis
+
+On Windows:
+
+    .\run.bat
+
+On macOS or Linux:
+
+    bash run.sh
+
+Alternatively, using the configured Python environment:
+
+    python src/analysis_tmax.py
+
+The workflow reads the committed raw data,
+checks data completeness, aligns observations,
+calculates statistics and generates figures.
+
+No internet connection is required after the
+environment has been installed.
+
+The standalone analysis took 2.32 seconds
+during the initial Windows test. The complete workflow, including checksum verification, took 2.48 seconds.
+
+## 4. Expected Outputs
+
+Processed data:
+
+- data/processed/annual_completeness.csv
+- data/processed/paired_tmax.csv
+
+Statistical results:
+
+- results/tmax_statistics.csv
+- results/monthly_tmax.csv
+- results/autumn_tmax.csv
+
+Figures:
+
+- figures/tmax_comparison.png
+- figures/tmax_seasonal_cycle.png
+
+## 5. Expected Results
+
+| Statistic | Value |
+|---|---:|
+| Eligible years | 21 |
+| Paired days | 7541 |
+| Mean ECCC Tmax (deg C) | 10.7390 |
+| Mean Daymet Tmax (deg C) | 10.6766 |
+| Bias (deg C) | -0.0624 |
+| Bootstrap CI lower (deg C) | -0.1009 |
+| Bootstrap CI upper (deg C) | -0.0253 |
+| Pearson correlation | 0.9988 |
+| RMSE (deg C) | 0.5969 |
+| Autumn bias (deg C) | -0.0446 |
+| Autumn RMSE (deg C) | 0.4551 |
+| Autumn Pearson correlation | 0.9986 |
+
+## 6. Methods
+
+Years were retained when both datasets contained
+at least 90 percent valid daily observations.
+
+Missing and estimated station observations were
+excluded. No missing values were interpolated.
+
+Data were paired by reported calendar date.
+
+The bias confidence interval was calculated
+using 2000 bootstrap samples, resampling whole
+years with replacement.
+
+Random seed: 9535.
+
+## 7. Retrieve Original Data
+
+The original data are already included in the
+repository.
+
+To download missing raw input files:
+
+    python src/fetch_tmax.py
+
+Internet access is required for data retrieval.
+
+Existing raw files are not overwritten.
+
+## 8. Verify Data Integrity
+
+    python src/verify_checksums.py
+
+All 23 project raw data files should pass
+SHA-256 verification.
+
+Exact API requests, retrieval timestamps and
+checksums are documented in:
+
+    data/raw/REQUESTS.jsonl
+
+Further information is available in DATA_CARD.md.
+
+## 9. Main Project Scripts
+
+- src/fetch_tmax.py: Data retrieval
+- src/analysis_tmax.py: Offline analysis
+- src/verify_checksums.py: Data integrity checks
+
+The repository was adapted from the instructor's
+CEE 9535 Assignment 4 starter repository.
+The original example files are not required
+for the Tmax analysis.
+
+## 10. Sources and Licence
+
+Daymet V4 R1:
+https://doi.org/10.3334/ORNLDAAC/2129
+
+ECCC MSC GeoMet:
+https://api.weather.gc.ca/
+
+ECCC data are distributed under the Open
+Government Licence - Canada.
+
+The source code retains the MIT licence.
+
+ChatGPT was used to assist with trouble shooting
+
+## Acknowledgements
+
+This repository was adapted from the original
+CEE 9535 Assignment 4 starter repository
+provided by Reza Najafi, Western University.
+
+Original repository:
+https://github.com/Western-HydroClimEX/cee9535-assignment4-starter
