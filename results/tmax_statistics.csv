@@ -1,0 +1,10 @@
+Statistic,Value,Unit
+Eligible years,21.0,years
+Paired days,7541.0,days
+Mean ECCC,10.738960350086195,deg C
+Mean Daymet,10.67656676833311,deg C
+Bias (Daymet - ECCC),-0.062393581753083134,deg C
+Bootstrap CI lower,-0.10088158791702496,deg C
+Bootstrap CI upper,-0.025257716387228155,deg C
+Pearson correlation,0.9988192716872019,-
+RMSE,0.5969459358586433,deg C
