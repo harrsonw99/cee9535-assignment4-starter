@@ -1,6 +1,7 @@
 
 """Run the reproducible Tmax workflow and report elapsed time."""
 
+import os
 import sys
 import time
 import subprocess
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    # Use a non-interactive plotting backend.
+    os.environ["MPLBACKEND"] = "Agg"
 
     start = time.perf_counter()
 
