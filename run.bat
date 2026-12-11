@@ -7,12 +7,5 @@ if exist ".venv\Scripts\python.exe" (
     set "PYTHON=.venv\Scripts\python.exe"
 )
 
-echo Verifying raw data...
-"%PYTHON%" -X utf8 src\verify_checksums.py
-if errorlevel 1 exit /b 1
-
-echo Running Tmax analysis...
-"%PYTHON%" -X utf8 src\analysis_tmax.py
-if errorlevel 1 exit /b 1
-
-echo Reproduction completed successfully.
+"%PYTHON%" -X utf8 src\run_workflow.py
+exit /b %errorlevel%

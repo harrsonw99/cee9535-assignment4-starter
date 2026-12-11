@@ -52,7 +52,7 @@ On macOS or Linux:
 
 Alternatively, using the configured Python environment:
 
-    python src/analysis_tmax.py
+    python src/run_workflow.py
 
 The workflow reads the committed raw data,
 checks data completeness, aligns observations,
@@ -115,6 +115,36 @@ years with replacement.
 
 Random seed: 9535.
 
+### Quality flags and calendar alignment
+
+The study period contains 7,670 Gregorian calendar
+days, including five leap years.
+
+Daymet uses a 365-day calendar. February 29 is
+retained in leap years, while December 31 is omitted.
+Consequently, Daymet contains 7,665 daily records.
+
+ECCC contains 7,670 daily records, including
+101 missing temperature values.
+
+Observations flagged M (missing) or E (estimated)
+are excluded. Missing flags are not counted twice.
+Estimated values are excluded as a conservative
+quality-control decision.
+
+After excluding missing and estimated observations,
+7,546 valid ECCC observations remain.
+
+Pairing the two datasets by calendar date removes
+five additional unmatched dates, leaving 7,541
+valid daily pairs.
+
+Both datasets satisfy the 90 percent annual
+completeness requirement for all 21 years.
+
+No missing temperatures are interpolated and no
+date shifting is applied.
+
 ## 7. Retrieve Original Data
 
 The original data are already included in the
@@ -176,3 +206,32 @@ provided by Reza Najafi, Western University.
 
 Original repository:
 https://github.com/Western-HydroClimEX/cee9535-assignment4-starter
+
+
+## Version 1.1 - Peer-review improvements
+
+Following the reproduction feedback from Owen
+Donnelly, three improvements were implemented:
+
+1. Automatic reporting of total workflow runtime.
+2. Clarification of ECCC quality flags and Daymet
+   calendar handling.
+3. Automated numerical comparison against the
+   archived v1.0 reference results.
+
+The reference results are stored in
+`results/baseline_v1.0/` and were extracted from
+the original v1.0 Git tag.
+
+Relative tolerance: 1e-8.
+Absolute tolerance: 1e-10.
+Counts and month indices must match exactly.
+
+All 75 numerical values passed the validation.
+The local Windows workflow completed in
+6.362 seconds, excluding environment setup.
+
+The original raw data, scientific methods and
+research conclusions remain unchanged.
+
+The original v1.0 tag is preserved.
